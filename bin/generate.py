@@ -134,6 +134,15 @@ def extract_body_ref(schema):
     return None
 
 
+def path_id_type(path_spec, method_spec):
+    """Type of the {id} path parameter (integer for most objects, string for e.g. background tasks)."""
+    for p in path_spec.get("parameters", []) + method_spec.get("parameters", []):
+        if p.get("in") == "path" and p.get("name") == "id":
+            t = p.get("schema", {}).get("type", "integer")
+            return "integer" if t == "number" else t
+    return "integer"
+
+
 def get_actions(spec):
     """
     Generate actions from NetBox API schema from OpenAPI v3 specification.
@@ -196,7 +205,7 @@ def get_actions(spec):
                 elif path.endswith("/{{ id }}/"):
                     # defer these until we have processed everything else to ensure the list
                     # endpoints are present for lookup
-                    deferred_detail_gets.append(action_name)
+                    deferred_detail_gets.append((action_name, action, path_id_type(path_spec, method_spec)))
                 elif "{{ id }}" in path and not path.endswith("{{ id }}"):
                     action["parameters"].append(
                         {
@@ -224,14 +233,16 @@ def get_actions(spec):
                 if "{{ id }}" not in path:
                     actions[action_name] = action
 
-    # process deferred detail get endpoints
-    for detailed_get in deferred_detail_gets:
-        list_action = actions.get(detailed_get)
-        if list_action is None:
-            print(f"WARNING: no list action for deferred GET endpoint {detailed_get}, skipping")
-            continue
-
-    return actions
+    for detailed_get, action, id_type in deferred_detail_gets:
+        if detailed_get in actions:
+            continue  # served by the list action (get_detail_route_eligible)
+        # no list endpoint (e.g. core/background-tasks): standalone detail action with a required id
+        print(f"WARNING: no list action for {detailed_get}, generating a detail-only action")
+        action["parameters"].append(
+            {"name": "id", "required": True, "description": "ID of the object.", "type": id_type}
+        )
+        action["get_detail_route_eligible"] = False
+        actions[detailed_get] = action
 
 
 def delete_actions():
