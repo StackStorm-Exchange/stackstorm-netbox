@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Get a list of device objects."
 enabled: true
 entry_point: run.py
@@ -133,6 +133,10 @@ parameters:
     required: false
     type: string
     description: "Asset_tag"
+  brief:
+    required: false
+    type: boolean
+    description: "Return only brief fields for each object."
   cluster_group:
     required: false
     type: string
@@ -239,11 +243,11 @@ parameters:
     description: "Contact not equal to"
   contact_group:
     required: false
-    type: string
-    description: "Contact_group"
+    type: integer
+    description: "Contact group"
   contact_group__n:
     required: false
-    type: string
+    type: integer
     description: "Contact_group not equal to"
   contact_role:
     required: false
@@ -253,13 +257,124 @@ parameters:
     required: false
     type: integer
     description: "Contact_role not equal to"
+  cooling_intake_count:
+    required: false
+    type: integer
+    description: "Cooling_intake_count"
+  cooling_intake_count__empty:
+    required: false
+    type: boolean
+    description: "Cooling_intake_count is empty/null (boolean)"
+  cooling_intake_count__gt:
+    required: false
+    type: integer
+    description: "Cooling_intake_count greater than"
+  cooling_intake_count__gte:
+    required: false
+    type: integer
+    description: "Cooling_intake_count greater than or equal to"
+  cooling_intake_count__lt:
+    required: false
+    type: integer
+    description: "Cooling_intake_count less than"
+  cooling_intake_count__lte:
+    required: false
+    type: integer
+    description: "Cooling_intake_count less than or equal to"
+  cooling_intake_count__n:
+    required: false
+    type: integer
+    description: "Cooling_intake_count not equal to"
+  cooling_method:
+    required: false
+    type: string
+    description: "* `air` - Air
+* `liquid` - Liquid
+* `hybrid` - Hybrid
+* `immersion` - Immersion"
+  cooling_method__empty:
+    required: false
+    type: boolean
+    description: "Cooling_method is empty/null (boolean)"
+  cooling_method__ic:
+    required: false
+    type: string
+    description: "Cooling_method contains (case-insensitive)"
+  cooling_method__ie:
+    required: false
+    type: string
+    description: "Cooling_method exact match (case-insensitive)"
+  cooling_method__iew:
+    required: false
+    type: string
+    description: "Cooling_method ends with (case-insensitive)"
+  cooling_method__iregex:
+    required: false
+    type: string
+    description: "Cooling_method"
+  cooling_method__isw:
+    required: false
+    type: string
+    description: "Cooling_method starts with (case-sensitive)"
+  cooling_method__n:
+    required: false
+    type: string
+    description: "Cooling_method not equal to"
+  cooling_method__nic:
+    required: false
+    type: string
+    description: "Cooling_method does not contain (case-insensitive)"
+  cooling_method__nie:
+    required: false
+    type: string
+    description: "Cooling_method inverse exact match (case-insensitive)"
+  cooling_method__niew:
+    required: false
+    type: string
+    description: "Cooling_method does not end with (case-insensitive)"
+  cooling_method__nisw:
+    required: false
+    type: string
+    description: "Cooling_method does not start with (case-sensitive)"
+  cooling_method__regex:
+    required: false
+    type: string
+    description: "Cooling_method"
+  cooling_outflow_count:
+    required: false
+    type: integer
+    description: "Cooling_outflow_count"
+  cooling_outflow_count__empty:
+    required: false
+    type: boolean
+    description: "Cooling_outflow_count is empty/null (boolean)"
+  cooling_outflow_count__gt:
+    required: false
+    type: integer
+    description: "Cooling_outflow_count greater than"
+  cooling_outflow_count__gte:
+    required: false
+    type: integer
+    description: "Cooling_outflow_count greater than or equal to"
+  cooling_outflow_count__lt:
+    required: false
+    type: integer
+    description: "Cooling_outflow_count less than"
+  cooling_outflow_count__lte:
+    required: false
+    type: integer
+    description: "Cooling_outflow_count less than or equal to"
+  cooling_outflow_count__n:
+    required: false
+    type: integer
+    description: "Cooling_outflow_count not equal to"
   created:
     required: false
     type: string
     description: "Created"
   created__empty:
     required: false
-    type: string
+    type: boolean
     description: "Created is empty/null (boolean)"
   created__gt:
     required: false
@@ -438,6 +553,10 @@ parameters:
     required: false
     type: string
     description: "Face"
+  fields:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to include in the response. Example: `fields=id,name`."
   front_port_count:
     required: false
     type: integer
@@ -576,7 +695,7 @@ parameters:
     description: "Last_updated"
   last_updated__empty:
     required: false
-    type: string
+    type: boolean
     description: "Last_updated is empty/null (boolean)"
   last_updated__gt:
     required: false
@@ -637,18 +756,18 @@ parameters:
   location:
     required: false
     type: string
-    description: "Location"
+    description: "Location (slug)"
   location__n:
     required: false
     type: string
     description: "Location not equal to"
   location_id:
     required: false
-    type: string
-    description: "Location_id"
+    type: integer
+    description: "Location (ID)"
   location_id__n:
     required: false
-    type: string
+    type: integer
     description: "Location_id not equal to"
   longitude:
     required: false
@@ -842,6 +961,10 @@ parameters:
     required: false
     type: integer
     description: "The initial index from which to return the results."
+  omit:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`."
   oob_ip_id:
     required: false
     type: integer
@@ -909,18 +1032,18 @@ parameters:
   platform:
     required: false
     type: string
-    description: "Platform"
+    description: "Platform (slug)"
   platform__n:
     required: false
     type: string
     description: "Platform not equal to"
   platform_id:
     required: false
-    type: string
-    description: "Platform_id"
+    type: integer
+    description: "Platform (ID)"
   platform_id__n:
     required: false
-    type: string
+    type: integer
     description: "Platform_id not equal to"
   position:
     required: false
@@ -1089,34 +1212,34 @@ parameters:
   region:
     required: false
     type: string
-    description: "Region"
+    description: "Region (slug)"
   region__n:
     required: false
     type: string
     description: "Region not equal to"
   region_id:
     required: false
-    type: string
-    description: "Region_id"
+    type: integer
+    description: "Region (ID)"
   region_id__n:
     required: false
-    type: string
+    type: integer
     description: "Region_id not equal to"
   role:
     required: false
     type: string
-    description: "Role"
+    description: "Role (slug)"
   role__n:
     required: false
     type: string
     description: "Role not equal to"
   role_id:
     required: false
-    type: string
-    description: "Role_id"
+    type: integer
+    description: "Role (ID)"
   role_id__n:
     required: false
-    type: string
+    type: integer
     description: "Role_id not equal to"
   serial:
     required: false
@@ -1181,18 +1304,18 @@ parameters:
   site_group:
     required: false
     type: string
-    description: "Site_group"
+    description: "Site group (slug)"
   site_group__n:
     required: false
     type: string
     description: "Site_group not equal to"
   site_group_id:
     required: false
-    type: string
-    description: "Site_group_id"
+    type: integer
+    description: "Site group (ID)"
   site_group_id__n:
     required: false
-    type: string
+    type: integer
     description: "Site_group_id not equal to"
   site_id:
     required: false
@@ -1262,11 +1385,19 @@ parameters:
     required: false
     type: string
     description: "Tag"
+  tag__any:
+    required: false
+    type: string
+    description: "Tag"
   tag__n:
     required: false
     type: string
     description: "Tag not equal to"
   tag_id:
+    required: false
+    type: integer
+    description: "Tag_id"
+  tag_id__any:
     required: false
     type: integer
     description: "Tag_id"
@@ -1285,18 +1416,18 @@ parameters:
   tenant_group:
     required: false
     type: string
-    description: "Tenant_group"
+    description: "Tenant Group (slug)"
   tenant_group__n:
     required: false
     type: string
     description: "Tenant_group not equal to"
   tenant_group_id:
     required: false
-    type: string
-    description: "Tenant_group_id"
+    type: integer
+    description: "Tenant Group (ID)"
   tenant_group_id__n:
     required: false
-    type: string
+    type: integer
     description: "Tenant_group_id not equal to"
   tenant_id:
     required: false

@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Post a list of module bay template objects."
 enabled: true
 entry_point: run.py
@@ -48,4 +48,8 @@ parameters:
     required: false
     type: string
     description: "Description"
+  module_bay_types:
+    required: false
+    type: array
+    description: "Module bay types"
 runner_type: python-script

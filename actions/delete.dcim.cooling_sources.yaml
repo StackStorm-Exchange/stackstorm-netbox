@@ -1,12 +1,12 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
-description: "Delete a script object."
+# NetBox API version: 4.7
+description: "Delete a cooling source object."
 enabled: true
 entry_point: run.py
-name: delete.extras.scripts
+name: delete.dcim.cooling_sources
 parameters:
   endpoint_uri:
-    default: "/extras/scripts/{{ id }}/"
+    default: "/dcim/cooling-sources/{{ id }}/"
     immutable: true
     type: string
   http_verb:

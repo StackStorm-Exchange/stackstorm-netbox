@@ -1,16 +1,16 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
-description: "Post a list of script objects."
+# NetBox API version: 4.7
+description: "Delete a cooling intake object."
 enabled: true
 entry_point: run.py
-name: post.extras.scripts
+name: delete.dcim.cooling_intakes
 parameters:
   endpoint_uri:
-    default: "/extras/scripts/"
+    default: "/dcim/cooling-intakes/{{ id }}/"
     immutable: true
     type: string
   http_verb:
-    default: post
+    default: delete
     immutable: true
     type: string
   get_detail_route_eligible:
@@ -20,4 +20,8 @@ parameters:
   fail_non_2xx:
     type: boolean
     description: Set action as failed when http return reponse status isn't 2xx.
+  id:
+    required: true
+    type: integer
+    description: "ID of the object to delete."
 runner_type: python-script

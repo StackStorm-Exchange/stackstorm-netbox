@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Get a list of circuit objects."
 enabled: true
 entry_point: run.py
@@ -20,6 +20,10 @@ parameters:
   fail_non_2xx:
     type: boolean
     description: Set action as failed when http return reponse status isn't 2xx.
+  brief:
+    required: false
+    type: boolean
+    description: "Return only brief fields for each object."
   cid:
     required: false
     type: string
@@ -110,11 +114,11 @@ parameters:
     description: "Contact not equal to"
   contact_group:
     required: false
-    type: string
-    description: "Contact_group"
+    type: integer
+    description: "Contact group"
   contact_group__n:
     required: false
-    type: string
+    type: integer
     description: "Contact_group not equal to"
   contact_role:
     required: false
@@ -130,7 +134,7 @@ parameters:
     description: "Created"
   created__empty:
     required: false
-    type: string
+    type: boolean
     description: "Created is empty/null (boolean)"
   created__gt:
     required: false
@@ -291,6 +295,10 @@ parameters:
     required: false
     type: string
     description: "Distance_unit"
+  fields:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to include in the response. Example: `fields=id,name`."
   id:
     required: false
     type: integer
@@ -353,7 +361,7 @@ parameters:
     description: "Last_updated"
   last_updated__empty:
     required: false
-    type: string
+    type: boolean
     description: "Last_updated is empty/null (boolean)"
   last_updated__gt:
     required: false
@@ -395,6 +403,10 @@ parameters:
     required: false
     type: integer
     description: "The initial index from which to return the results."
+  omit:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`."
   ordering:
     required: false
     type: string
@@ -463,6 +475,14 @@ parameters:
     required: false
     type: integer
     description: "Provider_id not equal to"
+  provider_network:
+    required: false
+    type: string
+    description: "Provider network (name)"
+  provider_network__n:
+    required: false
+    type: string
+    description: "Provider_network not equal to"
   provider_network_id:
     required: false
     type: integer
@@ -478,18 +498,18 @@ parameters:
   region:
     required: false
     type: string
-    description: "Region"
+    description: "Region (slug)"
   region__n:
     required: false
     type: string
     description: "Region not equal to"
   region_id:
     required: false
-    type: string
-    description: "Region_id"
+    type: integer
+    description: "Region (ID)"
   region_id__n:
     required: false
-    type: string
+    type: integer
     description: "Region_id not equal to"
   site:
     required: false
@@ -502,18 +522,18 @@ parameters:
   site_group:
     required: false
     type: string
-    description: "Site_group"
+    description: "Site group (slug)"
   site_group__n:
     required: false
     type: string
     description: "Site_group not equal to"
   site_group_id:
     required: false
-    type: string
-    description: "Site_group_id"
+    type: integer
+    description: "Site group (ID)"
   site_group_id__n:
     required: false
-    type: string
+    type: integer
     description: "Site_group_id not equal to"
   site_id:
     required: false
@@ -583,11 +603,19 @@ parameters:
     required: false
     type: string
     description: "Tag"
+  tag__any:
+    required: false
+    type: string
+    description: "Tag"
   tag__n:
     required: false
     type: string
     description: "Tag not equal to"
   tag_id:
+    required: false
+    type: integer
+    description: "Tag_id"
+  tag_id__any:
     required: false
     type: integer
     description: "Tag_id"
@@ -606,18 +634,18 @@ parameters:
   tenant_group:
     required: false
     type: string
-    description: "Tenant_group"
+    description: "Tenant Group (slug)"
   tenant_group__n:
     required: false
     type: string
     description: "Tenant_group not equal to"
   tenant_group_id:
     required: false
-    type: string
-    description: "Tenant_group_id"
+    type: integer
+    description: "Tenant Group (ID)"
   tenant_group_id__n:
     required: false
-    type: string
+    type: integer
     description: "Tenant_group_id not equal to"
   tenant_id:
     required: false
