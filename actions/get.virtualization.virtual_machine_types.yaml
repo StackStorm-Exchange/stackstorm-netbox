@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Get a list of virtual machine type objects."
 enabled: true
 entry_point: run.py
@@ -20,13 +20,17 @@ parameters:
   fail_non_2xx:
     type: boolean
     description: Set action as failed when http return reponse status isn't 2xx.
+  brief:
+    required: false
+    type: boolean
+    description: "Return only brief fields for each object."
   created:
     required: false
     type: string
     description: "Created"
   created__empty:
     required: false
-    type: string
+    type: boolean
     description: "Created is empty/null (boolean)"
   created__gt:
     required: false
@@ -83,18 +87,18 @@ parameters:
   default_platform:
     required: false
     type: string
-    description: "Default_platform"
+    description: "Default platform (slug)"
   default_platform__n:
     required: false
     type: string
     description: "Default_platform not equal to"
   default_platform_id:
     required: false
-    type: string
-    description: "Default_platform_id"
+    type: integer
+    description: "Default platform (ID)"
   default_platform_id__n:
     required: false
-    type: string
+    type: integer
     description: "Default_platform_id not equal to"
   default_vcpus:
     required: false
@@ -176,6 +180,10 @@ parameters:
     required: false
     type: string
     description: "Description"
+  fields:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to include in the response. Example: `fields=id,name`."
   id:
     required: false
     type: integer
@@ -210,7 +218,7 @@ parameters:
     description: "Last_updated"
   last_updated__empty:
     required: false
-    type: string
+    type: boolean
     description: "Last_updated is empty/null (boolean)"
   last_updated__gt:
     required: false
@@ -296,6 +304,10 @@ parameters:
     required: false
     type: integer
     description: "The initial index from which to return the results."
+  omit:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`."
   ordering:
     required: false
     type: string
@@ -396,11 +408,19 @@ parameters:
     required: false
     type: string
     description: "Tag"
+  tag__any:
+    required: false
+    type: string
+    description: "Tag"
   tag__n:
     required: false
     type: string
     description: "Tag not equal to"
   tag_id:
+    required: false
+    type: integer
+    description: "Tag_id"
+  tag_id__any:
     required: false
     type: integer
     description: "Tag_id"

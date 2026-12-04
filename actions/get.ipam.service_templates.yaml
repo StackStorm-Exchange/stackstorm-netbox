@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Get a list of application service template objects."
 enabled: true
 entry_point: run.py
@@ -20,13 +20,17 @@ parameters:
   fail_non_2xx:
     type: boolean
     description: Set action as failed when http return reponse status isn't 2xx.
+  brief:
+    required: false
+    type: boolean
+    description: "Return only brief fields for each object."
   created:
     required: false
     type: string
     description: "Created"
   created__empty:
     required: false
-    type: string
+    type: boolean
     description: "Created is empty/null (boolean)"
   created__gt:
     required: false
@@ -104,6 +108,10 @@ parameters:
     required: false
     type: string
     description: "Description"
+  fields:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to include in the response. Example: `fields=id,name`."
   id:
     required: false
     type: integer
@@ -138,7 +146,7 @@ parameters:
     description: "Last_updated"
   last_updated__empty:
     required: false
-    type: string
+    type: boolean
     description: "Last_updated is empty/null (boolean)"
   last_updated__gt:
     required: false
@@ -224,6 +232,10 @@ parameters:
     required: false
     type: integer
     description: "The initial index from which to return the results."
+  omit:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`."
   ordering:
     required: false
     type: string
@@ -264,10 +276,6 @@ parameters:
     required: false
     type: integer
     description: "Port"
-  port__empty:
-    required: false
-    type: integer
-    description: "Port is empty/null (boolean)"
   port__gt:
     required: false
     type: integer
@@ -288,60 +296,22 @@ parameters:
     required: false
     type: integer
     description: "Port not equal to"
+  port_mappings:
+    required: false
+    type: string
+    description: "Port_mappings"
+  port_mappings__n:
+    required: false
+    type: string
+    description: "Port_mappings not equal to"
   protocol:
     required: false
     type: string
-    description: "* `tcp` - TCP
-* `udp` - UDP
-* `sctp` - SCTP"
-  protocol__empty:
-    required: false
-    type: boolean
-    description: "Protocol is empty/null (boolean)"
-  protocol__ic:
-    required: false
-    type: string
-    description: "Protocol contains (case-insensitive)"
-  protocol__ie:
-    required: false
-    type: string
-    description: "Protocol exact match (case-insensitive)"
-  protocol__iew:
-    required: false
-    type: string
-    description: "Protocol ends with (case-insensitive)"
-  protocol__iregex:
-    required: false
-    type: string
     description: "Protocol"
-  protocol__isw:
-    required: false
-    type: string
-    description: "Protocol starts with (case-sensitive)"
   protocol__n:
     required: false
     type: string
     description: "Protocol not equal to"
-  protocol__nic:
-    required: false
-    type: string
-    description: "Protocol does not contain (case-insensitive)"
-  protocol__nie:
-    required: false
-    type: string
-    description: "Protocol inverse exact match (case-insensitive)"
-  protocol__niew:
-    required: false
-    type: string
-    description: "Protocol does not end with (case-insensitive)"
-  protocol__nisw:
-    required: false
-    type: string
-    description: "Protocol does not start with (case-sensitive)"
-  protocol__regex:
-    required: false
-    type: string
-    description: "Protocol"
   q:
     required: false
     type: string
@@ -354,11 +324,19 @@ parameters:
     required: false
     type: string
     description: "Tag"
+  tag__any:
+    required: false
+    type: string
+    description: "Tag"
   tag__n:
     required: false
     type: string
     description: "Tag not equal to"
   tag_id:
+    required: false
+    type: integer
+    description: "Tag_id"
+  tag_id__any:
     required: false
     type: integer
     description: "Tag_id"

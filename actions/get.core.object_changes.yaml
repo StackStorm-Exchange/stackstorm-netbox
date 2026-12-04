@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Retrieve a list of recent changes."
 enabled: true
 entry_point: run.py
@@ -74,6 +74,10 @@ parameters:
     required: false
     type: string
     description: "Action"
+  brief:
+    required: false
+    type: boolean
+    description: "Return only brief fields for each object."
   changed_object_id:
     required: false
     type: integer
@@ -118,6 +122,10 @@ parameters:
     required: false
     type: integer
     description: "Changed_object_type_id not equal to"
+  fields:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to include in the response. Example: `fields=id,name`."
   id:
     required: false
     type: integer
@@ -206,6 +214,10 @@ parameters:
     required: false
     type: integer
     description: "The initial index from which to return the results."
+  omit:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`."
   ordering:
     required: false
     type: string

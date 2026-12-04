@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Put a device object."
 enabled: true
 entry_point: run.py
@@ -99,6 +99,13 @@ parameters:
 * `top-to-bottom` - Top to bottom
 * `passive` - Passive
 * `mixed` - Mixed"
+  cooling_method:
+    required: false
+    type: string
+    description: "* `air` - Air
+* `liquid` - Liquid
+* `hybrid` - Hybrid
+* `immersion` - Immersion"
   primary_ip4:
     required: false
     type: integer

@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Get a list of device type objects."
 enabled: true
 entry_point: run.py
@@ -81,6 +81,10 @@ parameters:
     required: false
     type: string
     description: "Airflow"
+  brief:
+    required: false
+    type: boolean
+    description: "Return only brief fields for each object."
   console_port_template_count:
     required: false
     type: integer
@@ -145,13 +149,124 @@ parameters:
     required: false
     type: boolean
     description: "Has console server ports"
+  cooling_intake_template_count:
+    required: false
+    type: integer
+    description: "Cooling_intake_template_count"
+  cooling_intake_template_count__empty:
+    required: false
+    type: boolean
+    description: "Cooling_intake_template_count is empty/null (boolean)"
+  cooling_intake_template_count__gt:
+    required: false
+    type: integer
+    description: "Cooling_intake_template_count greater than"
+  cooling_intake_template_count__gte:
+    required: false
+    type: integer
+    description: "Cooling_intake_template_count greater than or equal to"
+  cooling_intake_template_count__lt:
+    required: false
+    type: integer
+    description: "Cooling_intake_template_count less than"
+  cooling_intake_template_count__lte:
+    required: false
+    type: integer
+    description: "Cooling_intake_template_count less than or equal to"
+  cooling_intake_template_count__n:
+    required: false
+    type: integer
+    description: "Cooling_intake_template_count not equal to"
+  cooling_method:
+    required: false
+    type: string
+    description: "* `air` - Air
+* `liquid` - Liquid
+* `hybrid` - Hybrid
+* `immersion` - Immersion"
+  cooling_method__empty:
+    required: false
+    type: boolean
+    description: "Cooling_method is empty/null (boolean)"
+  cooling_method__ic:
+    required: false
+    type: string
+    description: "Cooling_method contains (case-insensitive)"
+  cooling_method__ie:
+    required: false
+    type: string
+    description: "Cooling_method exact match (case-insensitive)"
+  cooling_method__iew:
+    required: false
+    type: string
+    description: "Cooling_method ends with (case-insensitive)"
+  cooling_method__iregex:
+    required: false
+    type: string
+    description: "Cooling_method"
+  cooling_method__isw:
+    required: false
+    type: string
+    description: "Cooling_method starts with (case-sensitive)"
+  cooling_method__n:
+    required: false
+    type: string
+    description: "Cooling_method not equal to"
+  cooling_method__nic:
+    required: false
+    type: string
+    description: "Cooling_method does not contain (case-insensitive)"
+  cooling_method__nie:
+    required: false
+    type: string
+    description: "Cooling_method inverse exact match (case-insensitive)"
+  cooling_method__niew:
+    required: false
+    type: string
+    description: "Cooling_method does not end with (case-insensitive)"
+  cooling_method__nisw:
+    required: false
+    type: string
+    description: "Cooling_method does not start with (case-sensitive)"
+  cooling_method__regex:
+    required: false
+    type: string
+    description: "Cooling_method"
+  cooling_outflow_template_count:
+    required: false
+    type: integer
+    description: "Cooling_outflow_template_count"
+  cooling_outflow_template_count__empty:
+    required: false
+    type: boolean
+    description: "Cooling_outflow_template_count is empty/null (boolean)"
+  cooling_outflow_template_count__gt:
+    required: false
+    type: integer
+    description: "Cooling_outflow_template_count greater than"
+  cooling_outflow_template_count__gte:
+    required: false
+    type: integer
+    description: "Cooling_outflow_template_count greater than or equal to"
+  cooling_outflow_template_count__lt:
+    required: false
+    type: integer
+    description: "Cooling_outflow_template_count less than"
+  cooling_outflow_template_count__lte:
+    required: false
+    type: integer
+    description: "Cooling_outflow_template_count less than or equal to"
+  cooling_outflow_template_count__n:
+    required: false
+    type: integer
+    description: "Cooling_outflow_template_count not equal to"
   created:
     required: false
     type: string
     description: "Created"
   created__empty:
     required: false
-    type: string
+    type: boolean
     description: "Created is empty/null (boolean)"
   created__gt:
     required: false
@@ -180,18 +295,18 @@ parameters:
   default_platform:
     required: false
     type: string
-    description: "Default_platform"
+    description: "Default platform (slug)"
   default_platform__n:
     required: false
     type: string
     description: "Default_platform not equal to"
   default_platform_id:
     required: false
-    type: string
-    description: "Default_platform_id"
+    type: integer
+    description: "Default platform (ID)"
   default_platform_id__n:
     required: false
-    type: string
+    type: integer
     description: "Default_platform_id not equal to"
   description:
     required: false
@@ -305,10 +420,42 @@ parameters:
     required: false
     type: integer
     description: "Device_count not equal to"
+  end_of_life:
+    required: false
+    type: string
+    description: "End_of_life"
+  end_of_life__empty:
+    required: false
+    type: boolean
+    description: "End_of_life is empty/null (boolean)"
+  end_of_life__gt:
+    required: false
+    type: string
+    description: "End_of_life greater than"
+  end_of_life__gte:
+    required: false
+    type: string
+    description: "End_of_life greater than or equal to"
+  end_of_life__lt:
+    required: false
+    type: string
+    description: "End_of_life less than"
+  end_of_life__lte:
+    required: false
+    type: string
+    description: "End_of_life less than or equal to"
+  end_of_life__n:
+    required: false
+    type: string
+    description: "End_of_life not equal to"
   exclude_from_utilization:
     required: false
     type: boolean
     description: "Exclude_from_utilization"
+  fields:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to include in the response. Example: `fields=id,name`."
   front_port_template_count:
     required: false
     type: integer
@@ -447,7 +594,7 @@ parameters:
     description: "Last_updated"
   last_updated__empty:
     required: false
-    type: string
+    type: boolean
     description: "Last_updated is empty/null (boolean)"
   last_updated__gt:
     required: false
@@ -581,6 +728,10 @@ parameters:
     required: false
     type: integer
     description: "The initial index from which to return the results."
+  omit:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`."
   ordering:
     required: false
     type: string
@@ -884,11 +1035,19 @@ parameters:
     required: false
     type: string
     description: "Tag"
+  tag__any:
+    required: false
+    type: string
+    description: "Tag"
   tag__n:
     required: false
     type: string
     description: "Tag not equal to"
   tag_id:
+    required: false
+    type: integer
+    description: "Tag_id"
+  tag_id__any:
     required: false
     type: integer
     description: "Tag_id"

@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Post a list of virtual machine type objects."
 enabled: true
 entry_point: run.py
@@ -39,7 +39,7 @@ parameters:
   default_memory:
     required: false
     type: integer
-    description: "Default memory (MB)"
+    description: "Default memory"
   description:
     required: false
     type: string

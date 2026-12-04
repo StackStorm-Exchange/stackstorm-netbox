@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Post a list of cable objects."
 enabled: true
 entry_point: run.py
@@ -87,16 +87,23 @@ parameters:
 * `trunk-2c6p` - 2C6P trunk
 * `trunk-2c8p` - 2C8P trunk
 * `trunk-2c12p` - 2C12P trunk
+* `trunk-3c8p` - 3C8P trunk
+* `trunk-3c12p` - 3C12P trunk
 * `trunk-4c1p` - 4C1P trunk
 * `trunk-4c2p` - 4C2P trunk
 * `trunk-4c4p` - 4C4P trunk
 * `trunk-4c4p-shuffle` - 4C4P trunk (shuffle)
 * `trunk-4c6p` - 4C6P trunk
 * `trunk-4c8p` - 4C8P trunk
+* `trunk-4c12p` - 4C12P trunk
+* `trunk-8c1p` - 8C1P trunk
 * `trunk-8c4p` - 8C4P trunk
+* `trunk-12c1p` - 12C1P trunk
+* `trunk-24c1p` - 24C1P trunk
 * `breakout-1c2p-2c1p` - 1C2P:2C1P breakout
 * `breakout-1c4p-4c1p` - 1C4P:4C1P breakout
 * `breakout-1c6p-6c1p` - 1C6P:6C1P breakout
+* `breakout-1c8p-8c1p` - 1C8P:8C1P breakout
 * `breakout-2c4p-8c1p-shuffle` - 2C4P:8C1P breakout (shuffle)"
   tenant:
     required: false

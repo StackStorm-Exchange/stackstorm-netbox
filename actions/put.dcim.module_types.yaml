@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Put a module type object."
 enabled: true
 entry_point: run.py
@@ -45,6 +45,13 @@ parameters:
 * `right-to-left` - Right to left
 * `side-to-rear` - Side to rear
 * `passive` - Passive"
+  cooling_method:
+    required: false
+    type: string
+    description: "* `air` - Air
+* `liquid` - Liquid
+* `hybrid` - Hybrid
+* `immersion` - Immersion"
   weight:
     required: false
     type: integer
@@ -56,6 +63,10 @@ parameters:
 * `g` - Grams
 * `lb` - Pounds
 * `oz` - Ounces"
+  end_of_life:
+    required: false
+    type: string
+    description: "The date after which this module type is no longer supported by the manufacturer"
   description:
     required: false
     type: string
@@ -64,6 +75,10 @@ parameters:
     required: false
     type: object
     description: "Attributes"
+  module_bay_types:
+    required: false
+    type: array
+    description: "Module bay types"
   owner:
     required: false
     type: integer

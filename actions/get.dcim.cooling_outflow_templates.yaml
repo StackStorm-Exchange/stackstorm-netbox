@@ -1,0 +1,474 @@
+# This action was auto generated from the NetBox API Swagger Spec
+# NetBox API version: 4.7
+description: "Get a list of cooling outflow template objects."
+enabled: true
+entry_point: run.py
+name: get.dcim.cooling_outflow_templates
+parameters:
+  endpoint_uri:
+    default: "/dcim/cooling-outflow-templates/"
+    immutable: true
+    type: string
+  http_verb:
+    default: get
+    immutable: true
+    type: string
+  get_detail_route_eligible:
+    default: true
+    immutable: true
+    type: boolean
+  fail_non_2xx:
+    type: boolean
+    description: Set action as failed when http return reponse status isn't 2xx.
+  brief:
+    required: false
+    type: boolean
+    description: "Return only brief fields for each object."
+  cooling_intake_id:
+    required: false
+    type: integer
+    description: "Cooling intake (ID)"
+  cooling_intake_id__n:
+    required: false
+    type: integer
+    description: "Cooling_intake_id not equal to"
+  created:
+    required: false
+    type: string
+    description: "Created"
+  created__empty:
+    required: false
+    type: boolean
+    description: "Created is empty/null (boolean)"
+  created__gt:
+    required: false
+    type: string
+    description: "Created greater than"
+  created__gte:
+    required: false
+    type: string
+    description: "Created greater than or equal to"
+  created__lt:
+    required: false
+    type: string
+    description: "Created less than"
+  created__lte:
+    required: false
+    type: string
+    description: "Created less than or equal to"
+  created__n:
+    required: false
+    type: string
+    description: "Created not equal to"
+  created_by_request:
+    required: false
+    type: string
+    description: "Created_by_request"
+  description:
+    required: false
+    type: string
+    description: "Description"
+  description__empty:
+    required: false
+    type: boolean
+    description: "Description is empty/null (boolean)"
+  description__ic:
+    required: false
+    type: string
+    description: "Description contains (case-insensitive)"
+  description__ie:
+    required: false
+    type: string
+    description: "Description exact match (case-insensitive)"
+  description__iew:
+    required: false
+    type: string
+    description: "Description ends with (case-insensitive)"
+  description__iregex:
+    required: false
+    type: string
+    description: "Description"
+  description__isw:
+    required: false
+    type: string
+    description: "Description starts with (case-sensitive)"
+  description__n:
+    required: false
+    type: string
+    description: "Description not equal to"
+  description__nic:
+    required: false
+    type: string
+    description: "Description does not contain (case-insensitive)"
+  description__nie:
+    required: false
+    type: string
+    description: "Description inverse exact match (case-insensitive)"
+  description__niew:
+    required: false
+    type: string
+    description: "Description does not end with (case-insensitive)"
+  description__nisw:
+    required: false
+    type: string
+    description: "Description does not start with (case-sensitive)"
+  description__regex:
+    required: false
+    type: string
+    description: "Description"
+  device_type_id:
+    required: false
+    type: integer
+    description: "Device type (ID)"
+  device_type_id__n:
+    required: false
+    type: integer
+    description: "Device_type_id not equal to"
+  diameter:
+    required: false
+    type: integer
+    description: "Diameter"
+  diameter__empty:
+    required: false
+    type: boolean
+    description: "Diameter is empty/null (boolean)"
+  diameter__gt:
+    required: false
+    type: integer
+    description: "Diameter greater than"
+  diameter__gte:
+    required: false
+    type: integer
+    description: "Diameter greater than or equal to"
+  diameter__lt:
+    required: false
+    type: integer
+    description: "Diameter less than"
+  diameter__lte:
+    required: false
+    type: integer
+    description: "Diameter less than or equal to"
+  diameter__n:
+    required: false
+    type: integer
+    description: "Diameter not equal to"
+  diameter_unit:
+    required: false
+    type: string
+    description: "Diameter_unit"
+  diameter_unit__empty:
+    required: false
+    type: boolean
+    description: "Diameter_unit is empty/null (boolean)"
+  diameter_unit__ic:
+    required: false
+    type: string
+    description: "Diameter_unit contains (case-insensitive)"
+  diameter_unit__ie:
+    required: false
+    type: string
+    description: "Diameter_unit exact match (case-insensitive)"
+  diameter_unit__iew:
+    required: false
+    type: string
+    description: "Diameter_unit ends with (case-insensitive)"
+  diameter_unit__iregex:
+    required: false
+    type: string
+    description: "Diameter_unit"
+  diameter_unit__isw:
+    required: false
+    type: string
+    description: "Diameter_unit starts with (case-sensitive)"
+  diameter_unit__n:
+    required: false
+    type: string
+    description: "Diameter_unit not equal to"
+  diameter_unit__nic:
+    required: false
+    type: string
+    description: "Diameter_unit does not contain (case-insensitive)"
+  diameter_unit__nie:
+    required: false
+    type: string
+    description: "Diameter_unit inverse exact match (case-insensitive)"
+  diameter_unit__niew:
+    required: false
+    type: string
+    description: "Diameter_unit does not end with (case-insensitive)"
+  diameter_unit__nisw:
+    required: false
+    type: string
+    description: "Diameter_unit does not start with (case-sensitive)"
+  diameter_unit__regex:
+    required: false
+    type: string
+    description: "Diameter_unit"
+  fields:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to include in the response. Example: `fields=id,name`."
+  id:
+    required: false
+    type: integer
+    description: "Id"
+  id__empty:
+    required: false
+    type: boolean
+    description: "Id is empty/null (boolean)"
+  id__gt:
+    required: false
+    type: integer
+    description: "Id greater than"
+  id__gte:
+    required: false
+    type: integer
+    description: "Id greater than or equal to"
+  id__lt:
+    required: false
+    type: integer
+    description: "Id less than"
+  id__lte:
+    required: false
+    type: integer
+    description: "Id less than or equal to"
+  id__n:
+    required: false
+    type: integer
+    description: "Id not equal to"
+  label:
+    required: false
+    type: string
+    description: "Label"
+  label__empty:
+    required: false
+    type: boolean
+    description: "Label is empty/null (boolean)"
+  label__ic:
+    required: false
+    type: string
+    description: "Label contains (case-insensitive)"
+  label__ie:
+    required: false
+    type: string
+    description: "Label exact match (case-insensitive)"
+  label__iew:
+    required: false
+    type: string
+    description: "Label ends with (case-insensitive)"
+  label__iregex:
+    required: false
+    type: string
+    description: "Label"
+  label__isw:
+    required: false
+    type: string
+    description: "Label starts with (case-sensitive)"
+  label__n:
+    required: false
+    type: string
+    description: "Label not equal to"
+  label__nic:
+    required: false
+    type: string
+    description: "Label does not contain (case-insensitive)"
+  label__nie:
+    required: false
+    type: string
+    description: "Label inverse exact match (case-insensitive)"
+  label__niew:
+    required: false
+    type: string
+    description: "Label does not end with (case-insensitive)"
+  label__nisw:
+    required: false
+    type: string
+    description: "Label does not start with (case-sensitive)"
+  label__regex:
+    required: false
+    type: string
+    description: "Label"
+  last_updated:
+    required: false
+    type: string
+    description: "Last_updated"
+  last_updated__empty:
+    required: false
+    type: boolean
+    description: "Last_updated is empty/null (boolean)"
+  last_updated__gt:
+    required: false
+    type: string
+    description: "Last_updated greater than"
+  last_updated__gte:
+    required: false
+    type: string
+    description: "Last_updated greater than or equal to"
+  last_updated__lt:
+    required: false
+    type: string
+    description: "Last_updated less than"
+  last_updated__lte:
+    required: false
+    type: string
+    description: "Last_updated less than or equal to"
+  last_updated__n:
+    required: false
+    type: string
+    description: "Last_updated not equal to"
+  limit:
+    required: false
+    type: integer
+    description: "Number of results to return per page."
+  modified_by_request:
+    required: false
+    type: string
+    description: "Modified_by_request"
+  module_type_id:
+    required: false
+    type: integer
+    description: "Module type (ID)"
+  module_type_id__n:
+    required: false
+    type: integer
+    description: "Module_type_id not equal to"
+  name:
+    required: false
+    type: string
+    description: "Name"
+  name__empty:
+    required: false
+    type: boolean
+    description: "Name is empty/null (boolean)"
+  name__ic:
+    required: false
+    type: string
+    description: "Name contains (case-insensitive)"
+  name__ie:
+    required: false
+    type: string
+    description: "Name exact match (case-insensitive)"
+  name__iew:
+    required: false
+    type: string
+    description: "Name ends with (case-insensitive)"
+  name__iregex:
+    required: false
+    type: string
+    description: "Name"
+  name__isw:
+    required: false
+    type: string
+    description: "Name starts with (case-sensitive)"
+  name__n:
+    required: false
+    type: string
+    description: "Name not equal to"
+  name__nic:
+    required: false
+    type: string
+    description: "Name does not contain (case-insensitive)"
+  name__nie:
+    required: false
+    type: string
+    description: "Name inverse exact match (case-insensitive)"
+  name__niew:
+    required: false
+    type: string
+    description: "Name does not end with (case-insensitive)"
+  name__nisw:
+    required: false
+    type: string
+    description: "Name does not start with (case-sensitive)"
+  name__regex:
+    required: false
+    type: string
+    description: "Name"
+  offset:
+    required: false
+    type: integer
+    description: "The initial index from which to return the results."
+  omit:
+    required: false
+    type: string
+    description: "Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`."
+  ordering:
+    required: false
+    type: string
+    description: "Which field to use when ordering the results."
+  q:
+    required: false
+    type: string
+    description: "Search"
+  start:
+    required: false
+    type: integer
+    description: "Cursor-based pagination: return results with pk &gt;= start, ordered by pk. Mutually exclusive with offset."
+  type:
+    required: false
+    type: string
+    description: "Type"
+  type__empty:
+    required: false
+    type: boolean
+    description: "Type is empty/null (boolean)"
+  type__ic:
+    required: false
+    type: string
+    description: "Type contains (case-insensitive)"
+  type__ie:
+    required: false
+    type: string
+    description: "Type exact match (case-insensitive)"
+  type__iew:
+    required: false
+    type: string
+    description: "Type ends with (case-insensitive)"
+  type__iregex:
+    required: false
+    type: string
+    description: "Type"
+  type__isw:
+    required: false
+    type: string
+    description: "Type starts with (case-sensitive)"
+  type__n:
+    required: false
+    type: string
+    description: "Type not equal to"
+  type__nic:
+    required: false
+    type: string
+    description: "Type does not contain (case-insensitive)"
+  type__nie:
+    required: false
+    type: string
+    description: "Type inverse exact match (case-insensitive)"
+  type__niew:
+    required: false
+    type: string
+    description: "Type does not end with (case-insensitive)"
+  type__nisw:
+    required: false
+    type: string
+    description: "Type does not start with (case-sensitive)"
+  type__regex:
+    required: false
+    type: string
+    description: "Type"
+  updated_by_request:
+    required: false
+    type: string
+    description: "Updated_by_request"
+  save_in_key_store:
+    type: boolean
+    default: false
+    description: Save the result of the action as a json object in the st2 key store. Used when the expected result from Netbox is very large and the result will be piped to another action. You must also specify a save_in_key_store_keyname and an optional save_in_key_store_ttl.
+  save_in_key_store_key_name:
+    type: string
+    description: Name of the key to store the json result value in the st2 key store. Must be used with save_in_key_store and optionally save_in_key_store_ttl.
+  save_in_key_store_ttl:
+    type: integer
+    default: 60
+    description: TTL (seconds) of the saved json result in the st2 key store. Defaults to 60 seconds. Must be used with save_in_key_store and save_in_key_store_key_name.
+runner_type: python-script

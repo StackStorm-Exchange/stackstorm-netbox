@@ -1,5 +1,5 @@
 # This action was auto generated from the NetBox API Swagger Spec
-# NetBox API version: 4.6
+# NetBox API version: 4.7
 description: "Patch a module bay object."
 enabled: true
 entry_point: run.py
@@ -48,10 +48,10 @@ parameters:
     required: false
     type: string
     description: "Description"
-  installed_module:
+  module_bay_types:
     required: false
-    type: integer
-    description: "Installed module"
+    type: array
+    description: "Module bay types"
   owner:
     required: false
     type: integer

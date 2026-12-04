@@ -1,0 +1,31 @@
+# This action was auto generated from the NetBox API Swagger Spec
+# NetBox API version: 4.7
+description: "Patch a script module object."
+enabled: true
+entry_point: run.py
+name: patch.extras.scripts.upload
+parameters:
+  endpoint_uri:
+    default: "/extras/scripts/upload/{{ id }}/"
+    immutable: true
+    type: string
+  http_verb:
+    default: patch
+    immutable: true
+    type: string
+  get_detail_route_eligible:
+    default: true
+    immutable: true
+    type: boolean
+  fail_non_2xx:
+    type: boolean
+    description: Set action as failed when http return reponse status isn't 2xx.
+  file:
+    required: false
+    type: string
+    description: "File"
+  id:
+    required: true
+    type: integer
+    description: "ID of the object to patch."
+runner_type: python-script

@@ -1,0 +1,81 @@
+# This action was auto generated from the NetBox API Swagger Spec
+# NetBox API version: 4.7
+description: "Post a list of cooling outflow objects."
+enabled: true
+entry_point: run.py
+name: post.dcim.cooling_outflows
+parameters:
+  endpoint_uri:
+    default: "/dcim/cooling-outflows/"
+    immutable: true
+    type: string
+  http_verb:
+    default: post
+    immutable: true
+    type: string
+  get_detail_route_eligible:
+    default: true
+    immutable: true
+    type: boolean
+  fail_non_2xx:
+    type: boolean
+    description: Set action as failed when http return reponse status isn't 2xx.
+  device:
+    required: false
+    type: integer
+    description: "Device"
+  module:
+    required: false
+    type: integer
+    description: "Module"
+  name:
+    required: false
+    type: string
+    description: "Name"
+  label:
+    required: false
+    type: string
+    description: "Physical label"
+  type:
+    required: false
+    type: string
+    description: "Physical connector type
+
+* `uqd` - UQD (Universal Quick Disconnect)
+* `uqdb` - UQDB (Universal Quick Disconnect, Blind-mate)
+* `qdc` - QDC (Quick Disconnect Coupling)
+* `camlock` - Camlock (cam-and-groove)
+* `npt` - NPT (threaded)
+* `bsp` - BSP (threaded)
+* `proprietary` - Proprietary"
+  diameter:
+    required: false
+    type: integer
+    description: "Diameter"
+  diameter_unit:
+    required: false
+    type: string
+    description: "* `mm` - Millimeters
+* `cm` - Centimeters
+* `in` - Inches"
+  cooling_intake:
+    required: false
+    type: integer
+    description: "Cooling intake"
+  description:
+    required: false
+    type: string
+    description: "Description"
+  owner:
+    required: false
+    type: integer
+    description: "Owner"
+  tags:
+    required: false
+    type: array
+    description: "Array of tag strings"
+  custom_fields:
+    required: false
+    type: object
+    description: "Custom fields"
+runner_type: python-script
