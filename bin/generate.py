@@ -11,6 +11,12 @@ import requests
 RUNNING_DIR_NAME = os.path.dirname(__file__)
 ACTIONS_DIR = os.path.join(RUNNING_DIR_NAME, "../actions")
 
+RESERVED_PARAMETERS = {
+    "timeout", "env", "log_level", "debug",
+    "endpoint_uri", "http_verb", "get_detail_route_eligible", "fail_non_2xx",
+    "save_in_key_store", "save_in_key_store_key_name", "save_in_key_store_ttl",
+}
+
 
 def sanitize_parameters(parameters):
     for parameter in parameters:
@@ -244,6 +250,8 @@ def get_actions(spec):
         action["get_detail_route_eligible"] = False
         actions[detailed_get] = action
 
+    return actions
+
 
 def delete_actions():
     """
@@ -262,6 +270,10 @@ def write_actions(version, actions):
         template = jinja2.Template(f.read(), autoescape=True)
 
     for name, action in actions.items():
+        dropped = [p["name"] for p in action["parameters"] if p["name"] in RESERVED_PARAMETERS]
+        if dropped:
+            print(f"WARNING: {name}: reserved parameter(s) dropped: {', '.join(dropped)}")
+            action["parameters"] = [p for p in action["parameters"] if p["name"] not in RESERVED_PARAMETERS]
         template_vars = {"version": version, "action_name": name, **action}
         rendered = template.render(template_vars)
         with open(os.path.join(ACTIONS_DIR, f"{name}.yaml"), "w") as f:
